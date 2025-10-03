@@ -5,28 +5,26 @@ import WeatherWidget from "@/components/WeatherWidget";
 import MarketingQuote from "@/components/MarketingQuote";
 import VisitorCounter from "@/components/VisitorCounter";
 import { useToast } from "@/hooks/use-toast";
-
 const Index = () => {
-  const { toast } = useToast();
+  const {
+    toast
+  } = useToast();
   const pressTimer = useRef<NodeJS.Timeout | null>(null);
-
   const handlePressStart = () => {
     pressTimer.current = setTimeout(() => {
       navigator.clipboard.writeText("zaynrahmanonline@gmail.com");
       toast({
-        description: "Email copied to clipboard!",
+        description: "Email copied to clipboard!"
       });
     }, 1000);
   };
-
   const handlePressEnd = () => {
     if (pressTimer.current) {
       clearTimeout(pressTimer.current);
       pressTimer.current = null;
     }
   };
-  return (
-    <main className="min-h-screen bg-background text-foreground fade-in">
+  return <main className="min-h-screen bg-background text-foreground fade-in">
       <ScrollProgress />
       
       <div className="container mx-auto px-6 py-16 md:py-24 max-w-4xl">
@@ -42,7 +40,7 @@ const Index = () => {
         
         {/* Hero Section */}
         <section className="mb-32 md:mb-40">
-          <h1 className="font-display text-7xl md:text-9xl mb-8 tracking-wide premium-text font-light">
+          <h1 className="font-display text-7xl md:text-9xl mb-8 tracking-wide premium-text font-medium text-orange-700">
             Zayn
           </h1>
           <p className="text-lg md:text-xl text-secondary font-light tracking-wide opacity-80">
@@ -115,15 +113,7 @@ const Index = () => {
           <p className="text-xl md:text-2xl text-secondary font-light mb-6">
             When you're ready, we're here.
           </p>
-          <a
-            href="mailto:zaynrahmanonline@gmail.com"
-            className="inline-block text-lg md:text-xl text-primary hover:text-secondary transition-all duration-300 px-8 py-4 border border-primary hover:bg-primary hover:text-primary-foreground"
-            onMouseDown={handlePressStart}
-            onMouseUp={handlePressEnd}
-            onMouseLeave={handlePressEnd}
-            onTouchStart={handlePressStart}
-            onTouchEnd={handlePressEnd}
-          >
+          <a href="mailto:zaynrahmanonline@gmail.com" className="inline-block text-lg md:text-xl text-primary hover:text-secondary transition-all duration-300 px-8 py-4 border border-primary hover:bg-primary hover:text-primary-foreground" onMouseDown={handlePressStart} onMouseUp={handlePressEnd} onMouseLeave={handlePressEnd} onTouchStart={handlePressStart} onTouchEnd={handlePressEnd}>
             zaynrahmanonline@gmail.com
           </a>
         </section>
@@ -131,8 +121,6 @@ const Index = () => {
         {/* Visitor Counter */}
         <VisitorCounter />
       </div>
-    </main>
-  );
+    </main>;
 };
-
 export default Index;
