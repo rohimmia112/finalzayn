@@ -1,10 +1,30 @@
+import { useState, useRef } from "react";
 import DubaiClock from "@/components/DubaiClock";
 import ScrollProgress from "@/components/ScrollProgress";
 import WeatherWidget from "@/components/WeatherWidget";
 import MarketingQuote from "@/components/MarketingQuote";
 import VisitorCounter from "@/components/VisitorCounter";
+import { useToast } from "@/hooks/use-toast";
 
 const Index = () => {
+  const { toast } = useToast();
+  const pressTimer = useRef<NodeJS.Timeout | null>(null);
+
+  const handlePressStart = () => {
+    pressTimer.current = setTimeout(() => {
+      navigator.clipboard.writeText("zaynrahmanonline@gmail.com");
+      toast({
+        description: "Email copied to clipboard!",
+      });
+    }, 1000);
+  };
+
+  const handlePressEnd = () => {
+    if (pressTimer.current) {
+      clearTimeout(pressTimer.current);
+      pressTimer.current = null;
+    }
+  };
   return (
     <main className="min-h-screen bg-background text-foreground fade-in">
       <ScrollProgress />
@@ -98,6 +118,11 @@ const Index = () => {
           <a
             href="mailto:zaynrahmanonline@gmail.com"
             className="inline-block text-lg md:text-xl text-primary hover:text-secondary transition-all duration-300 px-8 py-4 border border-primary hover:bg-primary hover:text-primary-foreground"
+            onMouseDown={handlePressStart}
+            onMouseUp={handlePressEnd}
+            onMouseLeave={handlePressEnd}
+            onTouchStart={handlePressStart}
+            onTouchEnd={handlePressEnd}
           >
             zaynrahmanonline@gmail.com
           </a>
