@@ -14,7 +14,7 @@ const DubaiClock = () => {
   }, []);
 
   const torontoTime = toZonedTime(time, "America/Toronto");
-  const formattedTime = format(torontoTime, "HH:mm:ss");
+  const formattedTime = format(torontoTime, "h:mm:ss a");
 
   return (
     <div className="backdrop-blur-md bg-accent/30 border border-border px-6 py-3 text-sm flex-1">
