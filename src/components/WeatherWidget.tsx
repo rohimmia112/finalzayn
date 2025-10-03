@@ -13,37 +13,22 @@ const WeatherWidget = () => {
   useEffect(() => {
     const fetchWeather = async () => {
       try {
-        // Get user's location
-        const position = await new Promise<GeolocationPosition>((resolve, reject) => {
-          navigator.geolocation.getCurrentPosition(resolve, reject);
-        });
-
-        const { latitude, longitude } = position.coords;
-        
-        // Fetch weather data using wttr.in
-        const response = await fetch(
-          `https://wttr.in/${latitude},${longitude}?format=j1`
-        );
+        // Fetch Toronto weather directly
+        const response = await fetch("https://wttr.in/Toronto,Canada?format=j1");
         const data = await response.json();
         
         setWeather({
           temp: `${data.current_condition[0].temp_C}°C`,
           condition: data.current_condition[0].weatherDesc[0].value,
-          location: data.nearest_area[0].areaName[0].value,
+          location: "Toronto",
         });
       } catch (error) {
-        // Fallback to generic location
-        try {
-          const response = await fetch("https://wttr.in/?format=j1");
-          const data = await response.json();
-          setWeather({
-            temp: `${data.current_condition[0].temp_C}°C`,
-            condition: data.current_condition[0].weatherDesc[0].value,
-            location: "Your Location",
-          });
-        } catch {
-          setWeather(null);
-        }
+        // If offline or API fails, show fallback
+        setWeather({
+          temp: "—",
+          condition: "Offline",
+          location: "Toronto",
+        });
       } finally {
         setLoading(false);
       }

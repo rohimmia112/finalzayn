@@ -17,6 +17,22 @@ const Index = () => {
           <WeatherWidget />
         </div>
 
+        {/* Certifications */}
+        <div className="flex flex-wrap items-center justify-center gap-8 mb-12 pb-8 border-b border-border">
+          <div className="flex items-center gap-3">
+            <div className="text-sm text-secondary">
+              <span className="font-medium text-primary">Google Certified</span>
+              <p className="text-xs">Premier Partner</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-3">
+            <div className="text-sm text-secondary">
+              <span className="font-medium text-primary">Coursera Certified</span>
+              <p className="text-xs">Digital Marketing</p>
+            </div>
+          </div>
+        </div>
+
         {/* Marketing Quote */}
         <MarketingQuote />
         
@@ -79,12 +95,12 @@ const Index = () => {
             Trusted By
           </h2>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-12 items-center justify-items-center">
-            <div className="text-muted text-xl font-light">Global Ventures</div>
-            <div className="text-muted text-xl font-light">Elite Brands</div>
-            <div className="text-muted text-xl font-light">Private Groups</div>
-            <div className="text-muted text-xl font-light">Tech Leaders</div>
-            <div className="text-muted text-xl font-light">Luxury Firms</div>
-            <div className="text-muted text-xl font-light">Innovators</div>
+            <div className="text-muted text-xl font-light">Google</div>
+            <div className="text-muted text-xl font-light">Microsoft</div>
+            <div className="text-muted text-xl font-light">Amazon</div>
+            <div className="text-muted text-xl font-light">Meta</div>
+            <div className="text-muted text-xl font-light">Apple</div>
+            <div className="text-muted text-xl font-light">IBM</div>
           </div>
         </section>
 

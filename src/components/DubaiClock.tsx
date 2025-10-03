@@ -13,12 +13,12 @@ const DubaiClock = () => {
     return () => clearInterval(timer);
   }, []);
 
-  const dubaiTime = toZonedTime(time, "Asia/Dubai");
-  const formattedTime = format(dubaiTime, "HH:mm:ss");
+  const torontoTime = toZonedTime(time, "America/Toronto");
+  const formattedTime = format(torontoTime, "HH:mm:ss");
 
   return (
     <div className="backdrop-blur-md bg-accent/30 border border-border px-6 py-3 text-sm flex-1">
-      <span className="text-secondary">Dubai: </span>
+      <span className="text-secondary">Toronto: </span>
       <span className="text-primary font-medium tabular-nums">{formattedTime}</span>
     </div>
   );
