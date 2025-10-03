@@ -28,6 +28,11 @@ All colors MUST be HSL.
 
     --radius: 0rem;
 
+    /* Premium dusty white palette */
+    --dusty-white: 30 15% 96%;
+    --dusty-white-dark: 30 10% 88%;
+    --premium-shadow: 30 20% 80%;
+
     /* Typography scale */
     --font-display: 'Space Grotesk', sans-serif;
     --font-body: 'Space Grotesk', sans-serif;
@@ -67,5 +72,14 @@ All colors MUST be HSL.
     to {
       opacity: 1;
     }
+  }
+
+  .premium-text {
+    background: linear-gradient(135deg, hsl(var(--dusty-white)) 0%, hsl(var(--dusty-white-dark)) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 2px 8px hsl(var(--premium-shadow) / 0.15);
+    filter: drop-shadow(0 4px 12px hsl(var(--premium-shadow) / 0.1));
   }
 }

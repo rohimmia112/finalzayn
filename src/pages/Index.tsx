@@ -42,10 +42,10 @@ const Index = () => {
         
         {/* Hero Section */}
         <section className="mb-32 md:mb-40">
-          <h1 className="font-display text-6xl md:text-8xl mb-8 tracking-tight">
+          <h1 className="font-display text-7xl md:text-9xl mb-8 tracking-wide premium-text font-light">
             Zayn
           </h1>
-          <p className="text-xl md:text-2xl text-secondary font-light tracking-wide">
+          <p className="text-lg md:text-xl text-secondary font-light tracking-wide opacity-80">
             Discreet Excellence in Website Creation & Social Media Management.
           </p>
         </section>
